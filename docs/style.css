@@ -155,3 +155,5 @@ pre{font-size:12px;padding:14px}
 @media(max-width:380px){.hero .actions{gap:7px}.primary,.button{padding:11px 8px;font-size:13px}.controls,.resultsPanel{padding:14px}.switch button{font-size:13px}.rqs button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important}}
 @media print{header,.actions,footer,.link{display:none}.lab,.resultsPanel,article{break-inside:avoid}.dark,.dark p{color:black;background:white}section:not(.hero){padding-block:20px}}
+
+@media(max-width:360px){select{padding-inline:3px} .resultsPanel{padding-inline:10px}}

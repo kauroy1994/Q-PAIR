@@ -59,7 +59,7 @@ const choices = [
  ['Merged vs. separate','All','Merge vs. separate'],
  ['Merged vs. no join','Linked','Merge vs. no join'],
  ['Merged vs. no join','All','Merge vs. no join'],
- ['Merged vs. no join under a plan','All','Merge vs. no join with a plan'],
+ ['Merged vs. no join under a plan','All','Merge vs. no join (plan)'],
  ['Offline paths vs. merged','All','Add precomputed paths']
 ];
 const fmt = n => (+n>0?'+':'')+(+n).toFixed(1).replace('-','−');
