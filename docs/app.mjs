@@ -40,23 +40,23 @@ renderDemo();
 
 const research = [
   null,
-  ['Do open questions anticipate later evidence?',
+  ['Do open questions predict what later passages will reveal?',
    'In 8,366 new pairs, the model’s question and a plausible alternative concern the same entity. The effect measures how much more often a later fact answers the model’s question. The mean weights the three collections equally.',
    'The clearest difference occurs on 2WikiMultiHopQA. A stricter test that credits only new associations between an entity and a value gives a mean advantage of 1.9 points [1.2, 2.7].'],
-  ['Does prior context improve prediction or guide extraction?',
-   'The model reads 609 news articles twice in publication order. The reference reading omits earlier facts and open questions. The other reading includes both. For each, we subtract the share of matched alternatives answered by later entries from the share of open questions answered. The gaps below are in percentage points.',
-   'The gain of 5.0 points disappears when both sets of questions face the same evidence. The estimate of −1.2 points has a 95% interval spanning zero. Prior context appears to guide what the model records, with no clear improvement in prediction.'],
-  ['Do answered questions help retrieve facts for a user?',
-   'Each passage also supplies questions the model can already answer. Indexed Q-PAIR matches the user’s query against those questions as well as the facts they point to. We compare this configuration with Q-PAIR using only the fact index. Both configurations use the same facts and cross-view joins. Each benchmark contains 1,000 independent questions.',
+  ['How does prior context affect prediction and evidence acquisition?',
+   'The model reads 609 news articles twice in publication order, first without earlier facts and open questions and then with both. The gap measures how much more often later graph entries answer the model’s questions than plausible alternatives about the same entities. The reference graph comes from the first reading.',
+   'The gap widens by 5.0 points when we use each reading’s own graph. On the reference graph, the change is −1.2 points and the 95% interval spans zero. This suggests that prior context helps the model identify and record relevant facts. With the evidence held fixed, we find no clear improvement in prediction.'],
+  ['Does indexing facts by the questions they answer improve accuracy?',
+   'Q-PAIR generates questions that each passage already answers. We first search the facts directly. We then repeat the search with an additional index that retrieves facts through similar answered questions. Both searches use the same graph and cross-view joins. Each benchmark contains 1,000 independently written multi-hop questions.',
    'Accuracy rises from 61.4% to 64.3% on MuSiQue and from 87.0% to 89.7% on 2WikiMultiHopQA. The same facts become easier to retrieve through the questions they answer.'],
   ['When does a cross-view join improve multi-hop QA?',
-   'We group facts into 12 views by the semantic similarity of their relation names. All methods start with the same matches, which can span several views. Separate searches follow shared entities within each match’s view. Merged search also crosses views. No join keeps only the initial matches.',''],
+   'We group facts into 12 views by the semantic similarity of their relation names. All methods start with the same matches, which can span several views. Separate searches follow shared entities within each match’s view. Merged search can also follow those entities into other views. No join keeps only the initial matches.',''],
   ['Does the source of evaluation questions affect system rankings?',
    'After graph construction, we generate multi-hop questions from pairs of facts sharing an entity. We compare indexed Q-PAIR with a system that retrieves directly extracted triples on MuSiQue. The same two systems answer 600 questions generated from the Q-PAIR graph and 200 generated from the triples. A positive difference favors indexed Q-PAIR.',
    'Changing the source reverses the ranking on MuSiQue. Independent questions favor indexed Q-PAIR by 3.6 points. Across ten systems, generated and independent questions lead to the same decision in 2 of 8 comparisons on MuSiQue and 7 of 8 on 2WikiMultiHopQA.']
 ];
 const explanations = [
-  'Shared entities connect all supporting passages for 367 of 1,000 MuSiQue questions and 495 of 1,000 2WikiMultiHopQA questions. Joins improve accuracy in both subsets. Select All questions to see how the estimates change across the full benchmarks.',
+  'Shared entities connect all supporting passages for 367 of 1,000 MuSiQue questions and 495 of 1,000 2WikiMultiHopQA questions. On both subsets, following shared entities across views gives more accurate answers than searching each view separately. Select All questions to see how the estimates change across the full benchmarks.',
   'Across 1,000 questions per benchmark, the 2WikiMultiHopQA interval lies above zero. The MuSiQue interval includes zero. Retrieval recovers every supporting passage for 41.9% of MuSiQue questions after merging, up from 38.1%. On 2WikiMultiHopQA the rate rises from 64.8% to 80.5%.',
   'The merged search can add neighbors to the initial matches. Both intervals lie above zero for questions with connected evidence.',
   'Relative to keeping only initial matches, the estimated gain across all questions is larger on 2WikiMultiHopQA. The MuSiQue interval includes zero.',

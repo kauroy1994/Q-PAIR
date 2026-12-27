@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#981638">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=5">
-<script type="module" src="app.mjs?v=5"></script>
+<script type="module" src="app.mjs?v=6"></script>
 </head>
 <body id="top">
 <a class="skip" href="#demo">Skip to demonstration</a>
@@ -26,7 +26,7 @@
 <h1><em>Q-PAIR:</em> <u>Q</u>uestions as <u>P</u>redictions for <em><u>A</u>cquiring and <u>I</u>ntegrating <u>R</u>elational Evidence</em> in Symbolic World Models</h1>
 <p class="authors">Aniruddha Chattopadhyay<sup>1</sup> <span>·</span> Ashraf Abdul-Muumin<sup>2</sup> <span>·</span> Kaushik Roy<sup>2</sup></p>
 <p class="aff"><sup>1</sup> PVX Partners &nbsp; <sup>2</sup> The University of Alabama</p>
-<p class="lead">In <strong>multi-hop question answering</strong>, a user’s question can require facts from several passages. As Q-PAIR reads, the model’s own questions predict what it may learn next and guide which facts it records. Shared entities connect those facts when the user asks a new question.</p>
+<p class="lead"><strong>Multi-hop question answering</strong> requires combining facts from different passages. In Q-PAIR, the model’s open questions predict what later passages will reveal and guide evidence acquisition. To answer a user’s question, the model integrates evidence across views by linking facts that share an entity.</p>
 <div class="actions"><a class="primary" href="#demo"><span aria-hidden="true">▶</span> Try the demo</a><a class="button" href="#results">Explore results <span aria-hidden="true">↓</span></a></div>
 </div>
 <img class="world" width="1254" height="1254" src="world.png" fetchpriority="high" alt="A miniature coastal town and university rise from an open book, connected by a bridge and a network of facts.">
@@ -34,15 +34,15 @@
 <section id="demo" class="tint"><div class="wrap">
 <div class="eyebrow">01 &nbsp; / &nbsp; Interactive demonstration</div>
 <h2>Where was the author of <i>North Harbor</i> born?</h2>
-<p class="intro">The user names the book. The biography names its author. Follow the model’s earlier question through two passages, then test whether the search can bring both facts together.</p>
+<p class="intro">The user names the book. The review identifies its author, Mira Vale. See how the model’s own question guides what it records from her biography, then test whether it can connect the two facts.</p>
 <div class="lab">
 <div class="controls">
 <div><h3><span class="step">1</span> Prediction</h3>
 <p>The review answers <em>“Who wrote North Harbor?”</em> Q-PAIR indexes the authorship fact under that question.</p>
-<p>The model also asks <strong>“Where was Mira Vale born?”</strong> It predicts that a later passage will name a city and leaves the answer open.</p></div>
-<div><h3><span class="step">2</span> Evidence acquisition</h3><p>Show or hide the open question while the model reads the same biography. The highlight shows which fact it records in this example.</p>
+<p>The model also asks <strong>“Where was Mira Vale born?”</strong> This open question predicts that a later passage will reveal Vale’s birthplace. The model leaves the city unspecified.</p></div>
+<div><h3><span class="step">2</span> Evidence acquisition</h3><p>An earlier question can help the model identify which fact to record. Show or hide the question as the model reads the same biography and watch which fact it records.</p>
 <div class="switch" role="group" aria-label="Earlier question"><button data-guide="on" aria-pressed="true">Show question</button><button data-guide="off" aria-pressed="false">Hide question</button></div></div>
-<div><h3><span class="step">3</span> Integration across views</h3><p>Start with the authorship fact. Can the search follow Mira Vale from one relation view into another?</p>
+<div><h3><span class="step">3</span> Integration across views</h3><p>Start with the authorship fact. Can the search follow Mira Vale from the authorship view to the birthplace view?</p>
 <div class="switch" role="group" aria-label="View policy"><button data-join="merged" aria-pressed="true">Join across views</button><button data-join="separate" aria-pressed="false">Search separately</button></div>
 <label class="direct"><input type="checkbox" id="both"> Include both recorded facts as initial matches</label></div>
 </div>
@@ -62,7 +62,7 @@
 <section class="wrap" id="results">
 <div class="eyebrow">02 &nbsp; / &nbsp; Results explorer</div>
 <h2>From predicting evidence to answering users</h2>
-<p class="intro">The first two experiments check the model’s own questions. The next two measure accuracy on independently written multi-hop questions. The fifth asks whether tests generated from a graph lead to the same system choices.</p>
+<p class="intro">We first test what the model predicts and how its questions guide evidence acquisition. We then test retrieval and integration across views on independently written multi-hop questions. Finally, we ask whether questions generated from a graph lead to the same system choices.</p>
 <div class="rqs" role="group" aria-label="Research question">
 <button aria-pressed="true" data-rq="1"><small>RQ 1</small>Prediction</button><button aria-pressed="false" data-rq="2"><small>RQ 2</small>Acquisition</button><button aria-pressed="false" data-rq="3"><small>RQ 3</small>Indexing</button><button aria-pressed="false" data-rq="4"><small>RQ 4</small>Integration</button><button aria-pressed="false" data-rq="5"><small>RQ 5</small>Evaluation</button>
 </div>
@@ -82,11 +82,11 @@
 <h2>How Q-PAIR uses questions</h2>
 <div class="methodGrid">
 <article><svg viewBox="0 0 300 110" aria-hidden="true"><g fill="#fff5e3" stroke="#e9b96c" stroke-width="2"><rect x="28" y="21" width="54" height="70" rx="6" transform="rotate(-12 55 56)"/><rect x="44" y="15" width="54" height="75" rx="6"/></g><path stroke="#9e1635" stroke-width="4" d="M54 32h32M54 44h25M54 56h30M54 68h14"/><path d="M105 53H248" class="flow"/><circle cx="154" cy="53" r="25" fill="#b02449"/><text x="154" y="63" text-anchor="middle" font-size="30" fill="white">?</text><path d="M215 34l28 37 28-44" stroke="#7ed7c8" stroke-width="3" fill="none"/><g fill="#7ed7c8"><circle cx="215" cy="34" r="9"/><circle cx="243" cy="71" r="10"/><circle cx="271" cy="27" r="8"/></g></svg>
-<h3>Predict later evidence</h3><p>An open question specifies what a later passage might reveal. To check the prediction, we compare how often later facts answer the model’s question and a plausible alternative about the same entity, such as where Vale studied.</p></article>
+<h3>Prediction</h3><p>Each open question predicts that a later passage will supply missing information. We compare how often later graph entries answer the model’s questions and plausible alternatives about the same entities.</p></article>
 <article><svg viewBox="0 0 300 110" aria-hidden="true"><path d="M44 55C123 55 94 22 162 22H260M44 55C123 55 94 86 162 86H260" class="flow"/><g fill="#fff1d9"><circle cx="44" cy="55" r="18"/><rect x="135" y="7" rx="6" width="48" height="30"/><rect x="135" y="71" rx="6" width="48" height="30"/></g><g stroke="#9e1635" stroke-width="3"><path d="M145 17h27M145 26h12M145 81h27M145 90h19"/></g><circle cx="260" cy="22" r="13" fill="#efad68"/><circle cx="260" cy="86" r="13" fill="#7ed7c8"/></svg>
-<h3>Guide evidence acquisition</h3><p>Earlier questions can prompt the model to record an answer when it appears. We read the same news twice, with and without earlier facts and open questions. We then check both sets of predictions against the graph built without that context.</p></article>
+<h3>Evidence acquisition</h3><p>The model reads the same news articles twice, with and without earlier facts and open questions. We check each reading’s predictions against its own graph, then check both sets against the graph built without prior context.</p></article>
 <article><svg viewBox="0 0 300 110" aria-hidden="true"><rect x="12" y="12" width="142" height="85" rx="40" fill="#8b2647"/><rect x="146" y="12" width="142" height="85" rx="40" fill="#146563"/><path d="M50 55L94 33 150 55 204 77 250 55" class="flow"/><g fill="#fff0d0"><circle cx="50" cy="55" r="12"/><circle cx="94" cy="33" r="8"/><circle cx="204" cy="77" r="8"/><circle cx="250" cy="55" r="12"/><circle cx="150" cy="55" r="19" stroke="#122237" stroke-width="5"/></g></svg>
-<h3>Integrate evidence across views</h3><p>We cluster relation names by meaning into 12 groups. Each fact belongs to one view, but an entity can appear in several. Both searches can start in any view. Only a cross-view join can follow a shared entity from a match into another view.</p></article></div>
+<h3>Integration across views</h3><p>We group similar relations into 12 views. Each fact belongs to one view, but an entity can appear in several. Separate searches follow shared entities within each view. A cross-view join can follow the same entity into another view.</p></article></div>
 <a class="plain" href="https://github.com/kauroy1994/Q-PAIR/blob/main/METHODS.md">Read the experimental guide ↗</a>
 </div></section>
 <section class="wrap" id="cite">

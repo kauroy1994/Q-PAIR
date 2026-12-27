@@ -4,15 +4,15 @@
 
 ## From the model’s questions to the user’s question
 
-In multi-hop question answering, the user may name a book while the passage containing the answer names only its author. Q-PAIR builds a knowledge graph from successive passages, keeps a log of open questions and indexes the questions each passage answers. The same author can connect facts from different passages.
+In multi-hop question answering, the user may name a book while the passage containing the answer names only its author. Q-PAIR builds a knowledge graph from successive passages. It logs open questions as predictions and indexes recorded facts by the questions they answer. A shared entity, such as the author, links facts across views.
 
 | Question | When it arises | How it is used |
 | --- | --- | --- |
 | “Who wrote *North Harbor*?” | The review already gives the answer. | Index the authorship fact so a query can retrieve it. |
-| “Where was Mira Vale born?” | The review leaves the city unknown. | Predict that a later passage will identify the city. The extractor may see this question again when it reads the biography. |
-| “Where was the author of *North Harbor* born?” | A user asks about the book after the graph is built. | Retrieve the author and connect her to the birthplace fact to answer Linton. |
+| “Where was Mira Vale born?” | The review leaves the city unknown. | Predict that a later passage will reveal Vale’s birthplace. The question can guide evidence acquisition by prompting the extractor to record the city when it reads her biography. |
+| “Where was the author of *North Harbor* born?” | A user asks about the book after the graph is built. | Follow Vale from the authorship view to the birthplace view to identify Linton. |
 
-The prediction experiments check the model’s open questions. The QA experiments score answers to independently written questions. A separate experiment generates test questions from paths in a completed graph to evaluate system selection.
+We check the model’s predictions against later graph entries and test how earlier questions influence evidence acquisition. We evaluate retrieval and integration across views using independently written multi-hop questions. A separate experiment generates test questions from paths in a completed graph to evaluate system selection.
 
 ## 1. Prediction of later evidence
 
@@ -26,7 +26,7 @@ The model predicts that a later passage will supply a value for a missing relati
 
 The equal-weight mean is +0.9 points. Excluding answers that repeat the subject or link it to itself gives +1.3 points. Requiring a previously unseen association with the subject gives +1.9 points.
 
-## 2. Influence on acquisition
+## 2. Prediction and evidence acquisition
 
 The model processes 609 news articles in publication order twice, building a separate graph for each reading. Both policies receive the passage and a list of relation names. The reference policy withholds earlier facts and open questions. The history policy supplies up to 20 relevant facts and eight open questions from earlier batches and asks the extractor to record answers supported by the passage. This comparison uses batches 1–8 and excludes self-references, which explains why the starting gap differs from the full news result above.
 
@@ -35,21 +35,21 @@ The model processes 609 news articles in publication order twice, building a sep
 | Each reading’s own graph | 2.9 | 7.9 | +5.0 [+1.5, +8.7] |
 | Same reference graph | 2.9 | 1.7 | −1.2 [−3.6, +1.4] |
 
-The first row scores each reading’s questions and controls on its own graph. The second checks both sets against the reference graph. The common evidence comparison is exploratory. Its interval spans zero, so the larger gap on the model’s own graph is consistent with selective acquisition without clear evidence of better prediction. Eligibility can change when a different graph contains later facts about different subjects.
+The first row scores each reading’s questions and matched alternatives against its own graph. The second tests prediction by holding the evidence fixed. We check both sets against the graph built without earlier facts or open questions. This exploratory comparison shows no clear improvement in prediction. The larger gap on the model’s own graph suggests that prior context helps the model identify and record relevant facts. Changing the graph can also change which subjects recur and which questions qualify.
 
 In separate news runs, supplying only earlier questions changes the gap on the model’s own graph by +7.1 points [+2.1, +12.8]. Supplying only earlier facts changes it by −1.3 [−3.6, +1.0].
 
 ## 3. Retrieval through answered questions
 
-The facts anticipated by earlier open questions overlap with at least one supporting fact for 9.7% of MuSiQue and 8.7% of 2WikiMultiHopQA questions. To test access to recorded facts, indexed Q-PAIR retrieves up to 15 direct fact matches and the facts supporting up to 15 matching answered questions. Both retrieval configurations use the same graph and can follow shared entities across views. Adding a second index over questions answered in each source passage gives the search another route to the same facts. The reader answers 1,000 independent questions per benchmark. The comparison uses the **Q-PAIR with fact index only** and **Q-PAIR with question index** rows in [accuracy.csv](docs/data/accuracy.csv). The history condition changes the construction process as well.
+The model had already asked about at least one supporting fact for 9.7% of MuSiQue and 8.7% of 2WikiMultiHopQA questions. To test access to recorded facts, indexed Q-PAIR retrieves up to 15 direct fact matches and the facts supporting up to 15 matching answered questions. Both retrieval configurations use the same graph and can follow shared entities across views. Indexing facts by the questions they answer improves accuracy by 2.9 percentage points on MuSiQue and 2.7 on 2WikiMultiHopQA. The reader answers 1,000 independently written multi-hop questions per benchmark. The comparison uses the **Q-PAIR with fact index only** and **Q-PAIR with question index** rows in [accuracy.csv](docs/data/accuracy.csv). The history condition changes the construction process as well.
 
-## 4. Integration across relation views
+## 4. Evidence integration across views
 
 We embed relation names and use frequency-weighted spherical k-means to form 12 clusters per graph. Each fact belongs to the view for its relation’s cluster. One entity can occur in several views. The partition stays fixed across search methods. Eligible joins connect facts through an entity occurring in at most 60 facts. The shared entity can appear on either side of either fact. All policies begin with the same initial matches (seeds), which can span many views.
 
-- **No join** retains the initial candidates.
-- **Separate views** permits one-hop expansion within each seed’s relation group.
-- **Merged views** permits one-hop expansion both within and across groups at query time.
+- **No join** — The search retains only the initial matches.
+- **Separate views** — The search follows shared entities only within each seed’s view.
+- **Merged views** — The search can also follow shared entities into other views. Both searches expand one step from the same seeds.
 
 The study ranks the resulting evidence for the reader, allowing up to 25 facts and five passages. A linked example has a graph connection among all annotated supporting passages. Membership is determined by the graph, independently of whether retrieval finds those passages.
 
@@ -62,7 +62,7 @@ The study ranks the resulting evidence for the reader, allowing up to 25 facts a
 | Merged − no join under a plan, all | +0.9 [−0.9, +2.7] | −0.8 [−2.0, +0.4] |
 | Add offline paths to merged, all | −0.7 [−2.2, +0.8] | 0.0 [−0.9, +1.0] |
 
-The linked subsets contain 367 MuSiQue and 495 2Wiki questions. The plan uses earlier answers in later searches and compares expansion with no expansion under that same plan. Precomputing paths is tested against the query-time merge. Both sets of intervals include zero.
+Joining views outperforms separate searches on both linked subsets, which contain 367 MuSiQue and 495 2Wiki questions. The plan uses earlier answers in later searches and compares expansion with no expansion under that same plan. Precomputing paths is tested against the query-time merge. Both sets of intervals include zero.
 
 ### Interactive illustration
 

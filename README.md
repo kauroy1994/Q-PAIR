@@ -14,21 +14,21 @@
 
 **Where was the author of *North Harbor* born?** A book review identifies Mira Vale as the author. Her biography names her birthplace, Linton, and the city where she studied, Eastport. The user names only the novel. To answer, the agent must record the right fact and connect it to the book through Vale.
 
-Q-PAIR builds a symbolic world model as a language model reads successive documents. The [interactive example](https://kauroy1994.github.io/Q-PAIR/#demo) illustrates three steps.
+Q-PAIR uses a language model’s own questions to guide learning as it builds a symbolic world model from successive documents. To answer users’ questions, the model integrates evidence across passages by linking facts that share an entity. The [interactive example](https://kauroy1994.github.io/Q-PAIR/#demo) illustrates three steps.
 
 | Step | What the model does | What the example tests |
 | --- | --- | --- |
-| **Prediction** | Asks “Where was Mira Vale born?” after reading the review. | The model predicts that a later passage will supply the missing city. It leaves the city unspecified. |
-| **Evidence acquisition** | Can use the open question when processing the biography. | Does the graph contain Vale’s birthplace or only her place of study? |
-| **Integration across views** | Retrieves the authorship fact and follows the shared author into the birthplace view. | Can the reader connect *North Harbor* to Linton when the user omits Vale’s name? |
+| **Prediction** | Asks “Where was Mira Vale born?” after reading the review. | Will a later passage reveal Vale’s birthplace? The prediction leaves the city unspecified. |
+| **Evidence acquisition** | Uses the open question to help identify and record Vale’s birthplace when reading the biography. | Does the graph contain Vale’s birthplace or only her place of study? |
+| **Integration across views** | Retrieves the authorship fact and follows Mira Vale from the authorship view to the birthplace view. | Can the reader connect *North Harbor* to Linton when the user omits Vale’s name? |
 
-The review already answers “Who wrote *North Harbor*?” Q-PAIR indexes the authorship fact by this **answered question**. An **open question** can guide later extraction. The **user’s question** requires combining the two facts.
+The review already answers “Who wrote *North Harbor*?” Q-PAIR indexes the authorship fact by this **answered question**. The **open question** about Vale’s birthplace guides evidence acquisition. Answering the **user’s question** requires integrating the authorship and birthplace facts.
 
 **Try it.** Select *Search separately* with only the book as an initial match. Linton is recorded but unreachable from the authorship view. Include both initial matches and the answer becomes accessible even under separate search. Hide the earlier question to see why a join cannot recover a fact missing from the graph. These are fixed, fictional extractions for illustration.
 
 ## What the experiments distinguish
 
-A graph can agree more often with the model’s predictions because the model anticipated the evidence or because its questions shaped what it recorded. We test this by checking the same predictions against different graphs. We separately test whether users can retrieve and combine facts on a fixed graph.
+Greater agreement between predictions and recorded facts can reflect better anticipation or more selective evidence acquisition. We evaluate each reading’s predictions against its own graph and a common reference graph. We then use independently written multi-hop questions to test retrieval and integration across views on a fixed graph.
 
 This repository contains the interactive research companion, a deterministic illustration of graph search, and analysis of the manuscript’s aggregate results. The original model runs, document collections and per-question predictions are outside this release.
 
@@ -36,15 +36,15 @@ This repository contains the interactive research companion, a deterministic ill
 
 | Question | Comparison | Finding |
 | --- | --- | --- |
-| Prediction | Issued questions versus matched alternatives | Mean advantage of 0.9 percentage points across three collections |
-| Acquisition | Read the same 609 articles with and without earlier facts and open questions | The gap rises from 2.9 to 7.9 points on the respective graphs. On the graph built without prior context it changes from 2.9 to 1.7 points. |
-| Indexing | Indexed Q-PAIR versus Q-PAIR with only the fact index | +2.9 points on MuSiQue and +2.7 on 2WikiMultiHopQA |
-| Integration | Join across relation views versus search within each view | +4.6 and +3.6 points on questions with connected evidence |
+| Prediction | How often later graph entries answer the model’s open questions versus plausible alternatives about the same entities | Mean advantage of 0.9 percentage points across three collections |
+| Evidence acquisition | Read the same 609 articles with and without earlier facts and open questions | The gap rises from 2.9 to 7.9 points on the respective graphs. On the graph built without prior context it changes from 2.9 to 1.7 points. |
+| Retrieval | Index facts by the questions they answer in addition to searching the facts directly | +2.9 points on MuSiQue and +2.7 on 2WikiMultiHopQA |
+| Integration across views | Follow shared entities across views versus searching each view separately | +4.6 points on MuSiQue and +3.6 on 2WikiMultiHopQA when shared entities connect the supporting passages |
 | Evaluation | Vary the graph used to generate questions | A 16.8-point shift in the MuSiQue comparison reverses the ranking |
 
-**What changed in the news experiment?** The gap measures how much more often later facts answer the model’s open questions than plausible alternatives about the same entities. The change is +5.0 points [95% interval +1.5, +8.7] when each reading supplies its own evidence and −1.2 [−3.6, +1.4] when both use the reference graph. This pattern suggests that earlier context guides evidence acquisition without a clear gain in prediction.
+**What changed in the news experiment?** The gap measures how much more often later facts answer the model’s open questions than plausible alternatives about the same entities. The change is +5.0 points [95% interval +1.5, +8.7] when each reading supplies its own evidence and −1.2 [−3.6, +1.4] when both use the reference graph. The news results suggest that earlier questions help the model identify and record relevant facts. With the evidence held fixed, we find no clear improvement in prediction.
 
-**What counts as a join?** We cluster relation names by semantic similarity into 12 views. Each fact belongs to one view. Both searches can start in multiple views. A separate search follows a shared entity within each match’s view. A cross-view join can also reach facts in other views. Shared entities connect the supporting passages for 367 MuSiQue and 495 2WikiMultiHopQA questions.
+**What counts as a join?** We cluster relation names by semantic similarity into 12 views. Each fact belongs to one view, but an entity can appear in several. Both searches start with the same matches, which can span several views. Separate searches follow shared entities only within each match’s view. A cross-view join can follow the same entity into another view. Shared entities connect the supporting passages for 367 MuSiQue and 495 2WikiMultiHopQA questions.
 
 Across **all** 1,000 independently written questions per benchmark, joining views gives +1.1 points [−0.8, +2.9] on MuSiQue and +2.6 [+1.1, +4.1] on 2WikiMultiHopQA. See the [guide](METHODS.md) for the comparison under a plan and the test of precomputed paths.
 
