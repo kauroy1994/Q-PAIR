@@ -1,11 +1,11 @@
 <div align="center">
-  <a href="https://kauroy1994.github.io/question-guided-world-models/"><img src="docs/world.png" width="310" alt="An open book connects a university and a coastal town"></a>
+  <a href="https://kauroy1994.github.io/Q-PAIR/"><img src="docs/world.png" width="310" alt="An open book connects a university and a coastal town"></a>
   <h1>Q-PAIR: <ins>Q</ins>uestions as <ins>P</ins>redictions for <ins>A</ins>cquiring and <ins>I</ins>ntegrating <ins>R</ins>elational Evidence in Symbolic World Models</h1>
   <strong>Aniruddha Chattopadhyay · Ashraf Abdul-Muumin · Kaushik Roy</strong><br>
   PVX Partners &nbsp; · &nbsp; The University of Alabama<br><br>
-  <a href="https://kauroy1994.github.io/question-guided-world-models/"><strong>Project website</strong></a> &nbsp; · &nbsp;
-  <a href="https://kauroy1994.github.io/question-guided-world-models/#demo">Interactive demo</a> &nbsp; · &nbsp;
-  <a href="https://kauroy1994.github.io/question-guided-world-models/#results">Explore results</a> &nbsp; · &nbsp;
+  <a href="https://kauroy1994.github.io/Q-PAIR/"><strong>Project website</strong></a> &nbsp; · &nbsp;
+  <a href="https://kauroy1994.github.io/Q-PAIR/#demo">Interactive demo</a> &nbsp; · &nbsp;
+  <a href="https://kauroy1994.github.io/Q-PAIR/#results">Explore results</a> &nbsp; · &nbsp;
   <a href="METHODS.md">Experimental guide</a> &nbsp; · &nbsp;
   <a href="docs/citation.bib">BibTeX</a>
 </div>
@@ -14,7 +14,7 @@
 
 **Where was the author of *North Harbor* born?** A book review identifies Mira Vale as the author. Her biography names her birthplace, Linton, and the city where she studied, Eastport. The user names only the novel. To answer, the agent must record the right fact and connect it to the book through Vale.
 
-Q-PAIR builds a symbolic world model as a language model reads successive documents. The [interactive example](https://kauroy1994.github.io/question-guided-world-models/#demo) illustrates three steps.
+Q-PAIR builds a symbolic world model as a language model reads successive documents. The [interactive example](https://kauroy1994.github.io/Q-PAIR/#demo) illustrates three steps.
 
 | Step | What the model does | What the example tests |
 | --- | --- | --- |
@@ -53,8 +53,8 @@ Across **all** 1,000 independently written questions per benchmark, joining view
 Use Node.js 18 or later. The site and scripts require no package installation, model credentials or external data services.
 
 ```sh
-git clone https://github.com/kauroy1994/question-guided-world-models.git
-cd question-guided-world-models
+git clone https://github.com/kauroy1994/Q-PAIR.git
+cd Q-PAIR
 node --test
 node scripts/report.mjs
 node scripts/serve.mjs
@@ -64,7 +64,7 @@ Visit [localhost](http://127.0.0.1:8080/) in a browser. The site loads its CSVs 
 
 ### Browser checks
 
-The [compatibility workflow](https://github.com/kauroy1994/question-guided-world-models/actions/workflows/check.yml) runs the local site in Chromium, Firefox and WebKit at widths of 320, 390, 768, 1024 and 1440 pixels. It checks the illustration, graph states, reported effects, question-set filters, table and page width. On phone and desktop layouts it compares all three downloads byte for byte with the source files. The browser suite is separate from the dependency-free unit tests.
+The [compatibility workflow](https://github.com/kauroy1994/Q-PAIR/actions/workflows/check.yml) runs the local site in Chromium, Firefox and WebKit at widths of 320, 390, 768, 1024 and 1440 pixels. It checks the illustration, graph states, reported effects, question-set filters, table and page width. On phone and desktop layouts it compares all three downloads byte for byte with the source files. The browser suite is separate from the dependency-free unit tests.
 
 To run one browser locally with Node.js 22 on a supported host, use the following commands. Substitute `firefox` or `webkit` for `chromium` to change engines.
 
@@ -94,7 +94,7 @@ node scripts/browser-check.mjs chromium
   author = {Chattopadhyay, Aniruddha and Abdul-Muumin, Ashraf and Roy, Kaushik},
   year = {2026},
   note = {Research manuscript},
-  url = {https://kauroy1994.github.io/question-guided-world-models/}
+  url = {https://kauroy1994.github.io/Q-PAIR/}
 }
 ```
 

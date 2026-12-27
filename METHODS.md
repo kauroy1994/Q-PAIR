@@ -1,6 +1,6 @@
 # Q-PAIR experimental guide
 
-[Project home](README.md) · [Open the interactive figures](https://kauroy1994.github.io/question-guided-world-models/#results)
+[Project home](README.md) · [Open the interactive figures](https://kauroy1994.github.io/Q-PAIR/#results)
 
 ## From the model’s questions to the user’s question
 
@@ -66,7 +66,7 @@ The linked subsets contain 367 MuSiQue and 495 2Wiki questions. The plan uses ea
 
 ### Interactive illustration
 
-[Try the two-document example](https://kauroy1994.github.io/question-guided-world-models/#demo). With the review as the only initial match, the search needs a cross-view join to reach the biography through Mira Vale. Choose **Include both recorded facts as initial matches** and the birthplace, if recorded, becomes accessible under either policy. Hide the open question to substitute the education fact for the birthplace in this fictional example. Both policies then lack the birthplace. The demo fixes one fact per passage to illustrate possible outcomes. In the experiments the extractor can record multiple facts, and the reader receives ranked evidence.
+[Try the two-document example](https://kauroy1994.github.io/Q-PAIR/#demo). With the review as the only initial match, the search needs a cross-view join to reach the biography through Mira Vale. Choose **Include both recorded facts as initial matches** and the birthplace, if recorded, becomes accessible under either policy. Hide the open question to substitute the education fact for the birthplace in this fictional example. Both policies then lack the birthplace. The demo fixes one fact per passage to illustrate possible outcomes. In the experiments the extractor can record multiple facts, and the reader receives ranked evidence.
 
 ## 5. Selection using generated questions
 
