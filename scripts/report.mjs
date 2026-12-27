@@ -19,8 +19,15 @@ for (const key of ['MuSiQue','2Wiki']) {
 }
 const generated = effects.filter(d => d.rq === '5');
 console.log('MuSiQue ranking shift (points)',delta(generated[0].points,generated[1].points));
-for (const guided of [true,false]) {
-  for (const policy of ['separate','merged']) {
-    console.log('Fictional example', {guided,policy,answer:example(guided,policy).answer ?? 'unresolved'});
+for (const both of [false,true]) {
+  for (const guided of [true,false]) {
+    for (const policy of ['separate','merged']) {
+      const state = example(guided,policy,both);
+      console.log('Fictional multi-hop QA example', {
+        guided, policy, initialMatches:state.seeds.length,
+        recordedRelation:state.facts[1].relation, retrieved:state.evidence.length,
+        answer:state.answer ?? 'unresolved'
+      });
+    }
   }
 }

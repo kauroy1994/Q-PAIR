@@ -15,7 +15,7 @@ export function retrieve(facts, seedId, policy = 'merged', maxDegree = 60) {
   return [seed, ...neighbors];
 }
 
-export function example(guided, policy) {
+export function example(guided, policy, both = false) {
   const facts = [
     {id:1, subject:'North Harbor', relation:'written by', object:'Mira Vale',
       view:'Authorship', source:'Book review'},
@@ -23,10 +23,12 @@ export function example(guided, policy) {
       object:guided ? 'Linton' : 'Eastport', view:guided ? 'Birthplace' : 'Education',
       source:'Biography'}
   ];
-  const evidence = retrieve(facts, 1, policy);
+  // Both policies receive identical initial matches. Expand once per seed.
+  const seeds = both ? facts : [facts[0]];
+  const evidence = [...new Set(seeds.flatMap(f => retrieve(facts, f.id, policy)))];
   const author = evidence[0].object;
   const answer = evidence.find(f => f.subject === author && f.relation === 'born in')?.object;
-  return { facts, evidence, answer };
+  return { facts, seeds, evidence, answer };
 }
 
 /** Both CSV files use unquoted fields without embedded commas. */

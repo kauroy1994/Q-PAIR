@@ -2,11 +2,21 @@
 
 [Project home](README.md) · [Open the interactive figures](https://kauroy1994.github.io/question-guided-world-models/#results)
 
-QBranch is the framework for constructing and querying a symbolic world model. The state maintained by QBranch consists of a knowledge graph, a log of open questions and an index linking answered questions to supporting facts. The manuscript distinguishes an **open question** about missing information from an **answered question** that provides a search key for a fact already present. A model can generate both types while reading the same passage.
+## From the model’s questions to the user’s question
+
+In multi-hop question answering, the user may name a book while the passage containing the answer names only its author. QBranch builds a knowledge graph from successive passages, keeps a log of open questions and indexes the questions each passage answers. The same author can connect facts from different passages.
+
+| Question | When it arises | How it is used |
+| --- | --- | --- |
+| “Who wrote *North Harbor*?” | The review already gives the answer. | Index the authorship fact so a query can retrieve it. |
+| “Where was Mira Vale born?” | The review leaves the city unknown. | Predict that a later passage will identify the city. The extractor may see this question again when it reads the biography. |
+| “Where was the author of *North Harbor* born?” | A user asks about the book after the graph is built. | Retrieve the author and connect her to the birthplace fact to answer Linton. |
+
+The prediction experiments check the model’s open questions. The QA experiments score answers to independently written questions. A separate experiment generates test questions from paths in a completed graph to evaluate system selection.
 
 ## 1. Prediction of later evidence
 
-For each question the model issues, a matched alternative concerns the same entity and an applicable relation. A question counts as fulfilled when a later graph entry supplies the answer. The difference between the two fulfillment rates is the gap, expressed in percentage points. The 8,366 fresh pairs produce the following results.
+The model predicts that a later passage will supply a value for a missing relation. A matched alternative asks about another plausible relation for the same entity, such as where Vale studied. We include a pair when the subject appears again in the scoring graph. A checker examines up to 30 ranked later facts involving that subject. A question counts as fulfilled if the checker finds an answer. A passage can contain the answer even if extraction or retrieval misses it. The difference between the two fulfillment rates is the gap, expressed in percentage points. The 8,366 fresh pairs produce the following results.
 
 | Collection | Issued | Alternative | Gap [95% interval] |
 | --- | ---: | ---: | ---: |
@@ -18,26 +28,28 @@ The equal-weight mean is +0.9 points. Excluding answers that repeat the subject 
 
 ## 2. Influence on acquisition
 
-The model processes 609 news articles in publication order twice. One condition includes earlier facts and open questions in the extraction instructions. The reference condition omits both. This comparison uses batches 1–8 and excludes self-references, which explains why the starting gap differs from the full news result above.
+The model processes 609 news articles in publication order twice, building a separate graph for each reading. Both policies receive the passage and a list of relation names. The reference policy withholds earlier facts and open questions. The history policy supplies up to 20 relevant facts and eight open questions from earlier batches and asks the extractor to record answers supported by the passage. This comparison uses batches 1–8 and excludes self-references, which explains why the starting gap differs from the full news result above.
 
 | Scoring graph | Reference gap | Gap with history | Change [95% interval] |
 | --- | ---: | ---: | ---: |
 | Each reading’s own graph | 2.9 | 7.9 | +5.0 [+1.5, +8.7] |
 | Same reference graph | 2.9 | 1.7 | −1.2 [−3.6, +1.4] |
 
-Holding the graph fixed limits the influence of extraction on the evaluation. The contrast is consistent with prior context guiding which evidence enters the graph. The intervention supplies facts and questions together.
+The first row scores each reading’s questions and controls on its own graph. The second checks both sets against the reference graph. The common evidence comparison is exploratory. Its interval spans zero, so the larger gap on the model’s own graph is consistent with selective acquisition without clear evidence of better prediction. Eligibility can change when a different graph contains later facts about different subjects.
+
+In separate news runs, supplying only earlier questions changes the gap on the model’s own graph by +7.1 points [+2.1, +12.8]. Supplying only earlier facts changes it by −1.3 [−3.6, +1.0].
 
 ## 3. Retrieval through answered questions
 
-Indexed QBranch searches both facts and answered questions. Both retrieval configurations use the same graph and can follow shared entities across views. Adding a second index over questions answered in each source passage gives the search another route to the same facts. The reader answers 1,000 independent questions per benchmark. The comparison uses the **QBranch with fact index only** and **QBranch with question index** rows in [accuracy.csv](docs/data/accuracy.csv). The history condition changes the construction process as well.
+The facts anticipated by earlier open questions overlap with at least one supporting fact for 9.7% of MuSiQue and 8.7% of 2WikiMultiHopQA questions. To test access to recorded facts, indexed QBranch retrieves up to 15 direct fact matches and the facts supporting up to 15 matching answered questions. Both retrieval configurations use the same graph and can follow shared entities across views. Adding a second index over questions answered in each source passage gives the search another route to the same facts. The reader answers 1,000 independent questions per benchmark. The comparison uses the **QBranch with fact index only** and **QBranch with question index** rows in [accuracy.csv](docs/data/accuracy.csv). The history condition changes the construction process as well.
 
 ## 4. Integration across relation views
 
-A view contains the facts assigned to one of 12 clusters of relation names. Eligible joins connect facts through an entity occurring in at most 60 facts. The shared entity can appear on either side of either fact. Search begins with the same candidate facts.
+We embed relation names and use frequency-weighted spherical k-means to form 12 clusters per graph. Each fact belongs to the view for its relation’s cluster. One entity can occur in several views. The partition stays fixed across search methods. Eligible joins connect facts through an entity occurring in at most 60 facts. The shared entity can appear on either side of either fact. All policies begin with the same initial matches (seeds), which can span many views.
 
 - **No join** retains the initial candidates.
 - **Separate views** permits one-hop expansion within each seed’s relation group.
-- **Merged views** permits one-hop expansion across groups at query time.
+- **Merged views** permits one-hop expansion both within and across groups at query time.
 
 The study ranks the resulting evidence for the reader, allowing up to 25 facts and five passages. A linked example has a graph connection among all annotated supporting passages. Membership is determined by the graph, independently of whether retrieval finds those passages.
 
@@ -54,11 +66,11 @@ The linked subsets contain 367 MuSiQue and 495 2Wiki questions. The plan uses ea
 
 ### Interactive illustration
 
-[Try the two-document example](https://kauroy1994.github.io/question-guided-world-models/#demo). The book review supplies a fixed seed. The selected biography fact changes when the reader toggles the earlier question. A search in the authorship view alone cannot reach the biographical entry. Enabling a join exposes the second fact. If the recorded relation is education, the birthplace remains unresolved. The example fixes the extraction choices to make the mechanisms observable. The original experiments use model-generated extractions and ranked retrieval.
+[Try the two-document example](https://kauroy1994.github.io/question-guided-world-models/#demo). With the review as the only initial match, the search needs a cross-view join to reach the biography through Mira Vale. Choose **Include both recorded facts as initial matches** and the birthplace, if recorded, becomes accessible under either policy. Hide the open question to substitute the education fact for the birthplace in this fictional example. Both policies then lack the birthplace. The demo fixes one fact per passage to illustrate possible outcomes. In the experiments the extractor can record multiple facts, and the reader receives ranked evidence.
 
 ## 5. Selection using generated questions
 
-The indexed QBranch graph and directly extracted triples supply two sources of generated questions. On MuSiQue the advantage of indexed QBranch is +9.8 points for its own 600 questions and −7.0 points on 200 questions from the triple graph. Independent benchmark questions give +3.6 points. On 2Wiki the corresponding figures are +6.5, +1.5 and +2.6 points.
+After ingestion, a question writer combines two facts from distinct passages, naming the starting entity while omitting the shared entity and the answer. The indexed QBranch graph and directly extracted triples supply two sources of these generated questions. On MuSiQue the advantage of indexed QBranch is +9.8 points for its own 600 questions and −7.0 points on 200 questions from the triple graph. Independent benchmark questions give +3.6 points. On 2Wiki the corresponding figures are +6.5, +1.5 and +2.6 points.
 
 For the ten-system ranking, Spearman correlations with independent questions are 0.14 on MuSiQue and 0.78 on 2Wiki. The study specifies at least 12 agreements in 16 decisions with no opposed choices. Nine decisions agree, six involve an unresolved comparison, and one favors opposite systems.
 

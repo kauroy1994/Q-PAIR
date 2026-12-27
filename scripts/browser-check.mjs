@@ -17,7 +17,8 @@ try {
     page.on('pageerror', e=>errors.push(e.message));
     page.on('response', r=>{ if (r.status()>=400) errors.push(r.url()); });
     await page.goto('http://127.0.0.1:8080/');
-    await page.locator('#compare').waitFor();
+    await page.locator('#output .plot').waitFor();
+    assert.equal(await page.locator('[data-rq="1"]').getAttribute('aria-pressed'),'true');
     assert.ok(await page.locator('.world').evaluate(img=>img.naturalWidth>0));
     const click = selector => page.locator(selector).click();
     const answer = () => page.locator('#answer').innerText();
@@ -30,16 +31,27 @@ try {
     assert.match(await answer(),/Linton/);
     await click('[data-join=separate]');
     assert.match(await answer(),/unresolved/);
+    assert.match(await page.locator('#matchCount').innerText(),/1 of 2/);
+    await click('#both');
+    assert.match(await answer(),/Linton/);
+    assert.match(await page.locator('#matchCount').innerText(),/2 of 2/);
+    await fit();
     await click('[data-guide=off]');
+    assert.match(await answer(),/unresolved/);
+    await click('#both');
     await click('[data-join=merged]');
     assert.match(await answer(),/unresolved/);
+    await click('#both');
     await click('#reset');
+    assert.equal(await page.locator('#both').isChecked(),false);
     assert.match(await answer(),/Linton/);
 
     await click('nav a[href="#results"]');
     for (const [id, expected] of [[1,'+1.4'],[2,'−1.2'],[3,'+2.9'],[5,'−7.0'],[4,'+4.6']]) {
       await click('[data-rq="'+id+'"]');
       assert.ok((await effect()).includes(expected));
+      if (id===2) assert.deepEqual(await page.locator('#breakdown td').allTextContents(),['2.9','7.9','2.9','1.7']);
+      else assert.equal(await page.locator('#breakdown table').count(),0);
       await fit();
     }
     await page.selectOption('#subset','1');

@@ -5,7 +5,7 @@ import { records, example, retrieve } from '../docs/model.mjs';
 import { scene } from '../docs/scene.mjs';
 const data = name => records(readFileSync(new URL('../docs/data/'+name+'.csv',import.meta.url),'utf8'));
 const rows = data('estimates');
-test('Only the birth relation plus a cross-view join resolves the example', () => {
+test('With only the book as seed, the answer requires acquisition and a cross-view join', () => {
   for (const guided of [true,false]) for (const policy of ['none','separate','merged']) {
     const result = example(guided,policy);
     assert.equal(result.answer, guided && policy==='merged' ? 'Linton' : undefined);
@@ -52,4 +52,15 @@ test('Changing the source of generated questions reverses the MuSiQue ranking', 
   const [a,b] = rows.filter(d=>d.rq==='5');
   assert.ok(+a.low>0 && +b.high<0);
   assert.equal((a.estimate-b.estimate).toFixed(1),'16.8');
+});
+
+test('A direct match bypasses the join but cannot recover an unrecorded birthplace', () => {
+  for (const guided of [true,false]) for (const policy of ['none','separate','merged']) {
+    const result = example(guided,policy,true);
+    assert.deepEqual(result.facts,example(guided,policy).facts);
+    assert.deepEqual(result.evidence,result.seeds);
+    assert.equal(result.seeds.length,2);
+    assert.equal(result.answer,guided ? 'Linton' : undefined);
+    for (const mobile of [true,false]) assert.doesNotMatch(scene(result,mobile),/NaN|undefined/);
+  }
 });

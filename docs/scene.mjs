@@ -22,6 +22,7 @@ const campus = `<circle r="45" fill="#f3e6ce"/><path d="M-31-13L0-33 31-13Z" fil
 
 export function scene(state, narrow) {
   const joined = state.evidence.length === 2;
+  const direct = state.seeds.length === 2;
   const fact = state.facts[1];
   const width = narrow ? 310 : 670;
   const points = narrow ? [[60,55],[250,167],[60,280]] : [[75,97],[335,97],[595,97]];
@@ -36,10 +37,10 @@ export function scene(state, narrow) {
     const labelX = narrow ? 191 : targetX;
     const d = narrow ? (i ? 'M250 249 Q250 278 217 278 H119' : 'M113 55 H218 Q250 55 250 109') : 'M'+(x+52)+' 97 H'+(u-59);
     const color = active ? '#086b68' : '#8796a0';
-    return `<path d="${d}" class="${active?'path':''}" style="stroke:${color}" fill="none" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#tip${i})"/>
+    return `<path d="${d}" class="${active && !(direct && i===1)?'path':''}" style="stroke:${color}" fill="none" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#tip${i})"/>
       <defs><marker id="tip${i}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10Z" fill="${color}"/></marker></defs>
       <text x="${labelX}" y="${targetY-12}" font-size="15" font-weight="600">${label}</text>
-      <text x="${narrow ? 173 : labelX}" y="${targetY+24}" font-size="13" fill="${active?'#076966':'#5d6873'}">${active?group:'View closed'}</text>`;
+      <text x="${narrow ? 173 : labelX}" y="${targetY+24}" font-size="13" fill="${active?'#076966':'#5d6873'}">${group}</text>`;
   };
   return `<svg viewBox="0 0 ${width} ${narrow?365:190}" text-anchor="middle" fill="#142539">
     ${arrow(0,'written by','Authorship',true)}${arrow(1,fact.relation,fact.view,joined)}

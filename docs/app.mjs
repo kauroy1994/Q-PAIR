@@ -1,5 +1,5 @@
-import { example, records } from './model.mjs';
-import { scene } from './scene.mjs';
+import { example, records } from './model.mjs?v=4';
+import { scene } from './scene.mjs?v=4';
 
 const $ = id => document.getElementById(id);
 const all = sel => Array.from(document.querySelectorAll(sel));
@@ -11,20 +11,29 @@ const compact = matchMedia('(max-width: 570px)');
 function renderDemo() {
   select('guide', guided ? 'on' : 'off');
   select('join', policy);
-  const state = example(guided, policy);
+  const both = $('both').checked;
+  const state = example(guided, policy, both);
+  $('matchCount').textContent = state.evidence.length + ' of 2 facts retrieved';
+  $('traceText').textContent = both
+    ? 'Both facts match directly. Neither search needs to cross a view boundary.'
+    : policy === 'separate'
+    ? 'The review matches the query. The biography fact is in another view, so this search cannot reach it from the review.'
+    : 'The review matches the query. The search follows Mira Vale into the ' + state.facts[1].view.toLowerCase() + ' view.';
   $('birth').classList.toggle('active', guided);
   $('study').classList.toggle('active', !guided);
   $('graph').innerHTML = scene(state, compact.matches);
   $('answer').parentElement.classList.toggle('missing', !state.answer);
   $('answer').textContent = state.answer ? 'Answer · Linton' : 'Birthplace unresolved';
-  $('reason').textContent = state.answer
-    ? 'Both passages contribute. The review identifies Mira Vale, and the biography supplies her birthplace. Her name connects the two facts.'
-    : !guided ? 'The graph records Eastport as the place of study. The birthplace is absent, so even a search across views cannot recover it.'
-    : 'The graph contains the birthplace, but the search starts in the authorship view. Merge the views to reach Linton through Mira Vale.';
+  $('reason').textContent = !guided
+    ? 'The model recorded Eastport as the place of study. The graph lacks the birthplace, so no search can supply it.'
+    : !state.answer
+    ? 'The graph contains Linton, but the reader only received the authorship fact. Allow a join or include both initial matches.'
+    : 'The review identifies Mira Vale as the author. The biography gives her birthplace. Together these facts answer the user’s question.';
 }
 all('[data-guide]').forEach(b => b.onclick = () => { guided = b.dataset.guide === 'on'; renderDemo(); });
 all('[data-join]').forEach(b => b.onclick = () => { policy = b.dataset.join; renderDemo(); });
-$('reset').onclick = () => { guided = true; policy = 'merged'; renderDemo(); };
+$('both').onchange = renderDemo;
+$('reset').onclick = () => { $('both').checked = false; guided = true; policy = 'merged'; renderDemo(); };
 if (compact.addEventListener) compact.addEventListener('change', renderDemo);
 else compact.addListener(renderDemo);
 renderDemo();
@@ -34,20 +43,20 @@ const research = [
   ['Do open questions anticipate later evidence?',
    'In 8,366 new pairs, the model’s question and a plausible alternative concern the same entity. The effect measures how much more often a later fact answers the model’s question. The mean weights the three collections equally.',
    'The clearest difference occurs on 2WikiMultiHopQA. A stricter test that credits only new associations between an entity and a value gives a mean advantage of 1.9 points [1.2, 2.7].'],
-  ['Does prior context change what the model records?',
-   'The model reads 609 news articles with and without access to earlier facts and open questions. We measure how that context changes the advantage over matched alternatives. The initial advantage is 2.9 percentage points.',
-   'The advantage rises to 7.9 points when each reading is scored on its own graph. It is 1.7 points when both are scored on the graph built without prior context. This contrast suggests that context changes which facts enter the graph.'],
-  ['Can questions improve access to facts already recorded?',
-   'In indexed QBranch, the system searches both the facts and the questions that their source passages answer. We compare this configuration with QBranch using only the fact index. Both configurations use the same facts and cross-view joins. Each benchmark contains 1,000 independent questions.',
+  ['Does prior context improve prediction or guide extraction?',
+   'The model reads 609 news articles twice in publication order. The reference reading omits earlier facts and open questions. The other reading includes both. For each, we subtract the share of matched alternatives answered by later entries from the share of open questions answered. The gaps below are in percentage points.',
+   'The gain of 5.0 points disappears when both sets of questions face the same evidence. The estimate of −1.2 points has a 95% interval spanning zero. Prior context appears to guide what the model records, with no clear improvement in prediction.'],
+  ['Do answered questions help retrieve facts for a user?',
+   'Each passage also supplies questions the model can already answer. Indexed QBranch matches the user’s query against those questions as well as the facts they point to. We compare this configuration with QBranch using only the fact index. Both configurations use the same facts and cross-view joins. Each benchmark contains 1,000 independent questions.',
    'Accuracy rises from 61.4% to 64.3% on MuSiQue and from 87.0% to 89.7% on 2WikiMultiHopQA. The same facts become easier to retrieve through the questions they answer.'],
-  ['When does joining relation views improve answering?',
-   'In QBranch, a view contains facts from one of 12 groups of relations. A merged search can follow a shared entity across groups. Separate searches stay within a group. The no-join condition keeps only the initial matches.',''],
+  ['When does a cross-view join improve multi-hop QA?',
+   'We group facts into 12 views by the semantic similarity of their relation names. All methods start with the same matches, which can span several views. Separate searches follow shared entities within each match’s view. Merged search also crosses views. No join keeps only the initial matches.',''],
   ['Does the source of evaluation questions affect system rankings?',
-   'We compare indexed QBranch with a system that retrieves directly extracted triples on MuSiQue. The same two systems answer 600 questions generated from the QBranch graph and 200 generated from the triples. A positive difference favors indexed QBranch.',
+   'After graph construction, we generate multi-hop questions from pairs of facts sharing an entity. We compare indexed QBranch with a system that retrieves directly extracted triples on MuSiQue. The same two systems answer 600 questions generated from the QBranch graph and 200 generated from the triples. A positive difference favors indexed QBranch.',
    'Changing the source reverses the ranking on MuSiQue. Independent questions favor indexed QBranch by 3.6 points. Across ten systems, generated and independent questions lead to the same decision in 2 of 8 comparisons on MuSiQue and 7 of 8 on 2WikiMultiHopQA.']
 ];
 const explanations = [
-  'Among questions with connected evidence, merging improves accuracy on both benchmarks. The graph links all supporting passages for 367 MuSiQue and 495 2WikiMultiHopQA questions.',
+  'Shared entities connect all supporting passages for 367 of 1,000 MuSiQue questions and 495 of 1,000 2WikiMultiHopQA questions. Joins improve accuracy in both subsets. Select All questions to see how the estimates change across the full benchmarks.',
   'Across 1,000 questions per benchmark, the 2WikiMultiHopQA interval lies above zero. The MuSiQue interval includes zero. Retrieval recovers every supporting passage for 41.9% of MuSiQue questions after merging, up from 38.1%. On 2WikiMultiHopQA the rate rises from 64.8% to 80.5%.',
   'The merged search can add neighbors to the initial matches. Both intervals lie above zero for questions with connected evidence.',
   'Relative to keeping only initial matches, the estimated gain across all questions is larger on 2WikiMultiHopQA. The MuSiQue interval includes zero.',
@@ -88,6 +97,12 @@ function show(rq) {
   select('rq',String(rq));
   $('question').textContent = research[rq][0];
   $('design').textContent = research[rq][1];
+  $('breakdown').innerHTML = rq === 2 ? `
+    <table class="gap"><caption>Answer-rate gap by reading and scoring graph (percentage points)</caption>
+    <thead><tr><th scope="col">Evidence used to check predictions</th><th scope="col">Without prior context</th><th scope="col">With prior context</th></tr></thead>
+    <tbody><tr><th scope="row">Each reading’s own graph</th><td>2.9</td><td>7.9</td></tr>
+    <tr><th scope="row">Same reference graph</th><td>2.9</td><td>1.7</td></tr></tbody></table>
+    <p class="caption">The chart shows the difference between the two columns. This test uses batches 1–8 and excludes self-references, so the baseline differs from RQ 1.</p>` : '';
   $('filters').replaceChildren();
   if (rq===4) {
     $('filters').innerHTML = `<label>Retrieval comparison<select id="compare">${[0,2,4,5].map(i=>'<option value="'+i+'">'+choices[i][2]+'</option>').join('')}</select></label>
@@ -113,7 +128,7 @@ async function load() {
   $('table').innerHTML = '<table><thead><tr><th scope="col">Evidence</th><th scope="col">MuSiQue</th><th scope="col">2Wiki</th></tr></thead><tbody>'+
     accuracy.map(d=>`<tr class="${d.evidence==='QBranch with question index'?'focus':''}"><th scope="row">${d.evidence}</th><td>${d.MuSiQue}%</td><td>${d['2Wiki']}%</td></tr>`).join('')+'</tbody></table>';
   all('[data-rq]').forEach(b => b.onclick = () => show(+b.dataset.rq));
-  show(4);
+  show(1);
 }
 load().catch(()=>{ $('output').textContent='Unable to load the results. Reload this page over HTTP or use the CSV links below.'; });
 $('copy').onclick = async () => {
