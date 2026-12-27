@@ -42,6 +42,18 @@ node scripts/serve.mjs
 
 Visit [localhost](http://127.0.0.1:8080/) in a browser. The site loads its CSVs over HTTP. Stop the server with Ctrl+C.
 
+### Browser checks
+
+The [compatibility workflow](https://github.com/kauroy1994/question-guided-world-models/actions/workflows/check.yml) runs the local site in Chromium, Firefox and WebKit at widths of 320, 390, 768, 1024 and 1440 pixels. It checks the illustration, graph states, reported effects, question-set filters, table and page width. The browser suite is separate from the dependency-free unit tests.
+
+To run one browser locally with Node.js 22 on a supported host, use the following commands. Substitute `firefox` or `webkit` for `chromium` to change engines.
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+npx playwright install chromium
+node scripts/browser-check.mjs chromium
+```
+
 ## Repository map
 
 | Resource | Purpose |
