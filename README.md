@@ -10,6 +10,10 @@
   <a href="docs/citation.bib">BibTeX</a>
 </div>
 
+## QBranch
+
+**QBranch** is a framework for learning and using symbolic world models from successive documents. A language model generates open questions about missing information. Those questions can guide the extraction of facts from later passages. QBranch indexes recorded facts by questions their passages answer and uses shared entities to connect facts across relation views.
+
 ## Research question
 
 A prediction can influence which facts a language model extracts from later documents. The resulting graph may agree with the prediction because the model anticipated the evidence, because the prediction directed extraction, or because both mechanisms contributed. The study evaluates these explanations on a common graph and examines how the model retrieves and combines the resulting facts.
@@ -22,7 +26,7 @@ This repository contains the interactive research companion, a deterministic ill
 | --- | --- | --- |
 | Prediction | Issued questions versus matched alternatives | Mean advantage of 0.9 percentage points across three collections |
 | Acquisition | Change with prior context on news | +5.0 points on each reading’s own graph and −1.2 on a common graph |
-| Indexing | Add questions already answered by the source passage | +2.9 points on MuSiQue and +2.7 on 2WikiMultiHopQA |
+| Indexing | Indexed QBranch versus QBranch with only the fact index | +2.9 points on MuSiQue and +2.7 on 2WikiMultiHopQA |
 | Integration | Join across relation views versus search within each view | +4.6 and +3.6 points on questions with connected evidence |
 | Evaluation | Vary the graph used to generate questions | A 16.8-point shift in the MuSiQue comparison reverses the ranking |
 

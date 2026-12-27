@@ -7,8 +7,8 @@ rq,contrast,corpus,sample,estimate,low,high
 1,New associations,Mean,,1.9,1.2,2.7
 2,Own graph,News,,5,1.5,8.7
 2,Reference graph,News,,-1.2,-3.6,1.4
-3,Question index vs. facts only,MuSiQue,,2.9,0.8,5.1
-3,Question index vs. facts only,2Wiki,,2.7,1.2,4.2
+3,QBranch with question index vs. fact index only,MuSiQue,,2.9,0.8,5.1
+3,QBranch with question index vs. fact index only,2Wiki,,2.7,1.2,4.2
 4,Merged vs. separate,MuSiQue,All,1.1,-0.8,2.9
 4,Merged vs. separate,2Wiki,All,2.6,1.1,4.1
 4,Merged vs. separate,MuSiQue,Linked,4.6,1.6,7.8
@@ -21,5 +21,5 @@ rq,contrast,corpus,sample,estimate,low,high
 4,Merged vs. no join under a plan,2Wiki,All,-0.8,-2,0.4
 4,Offline paths vs. merged,MuSiQue,All,-0.7,-2.2,0.8
 4,Offline paths vs. merged,2Wiki,All,0,-0.9,1
-5,Indexed graph questions,MuSiQue,,9.8,7,12.7
+5,QBranch graph questions,MuSiQue,,9.8,7,12.7
 5,Triple graph questions,MuSiQue,,-7,-12,-2.5

@@ -3,7 +3,7 @@ Question alone,39.3,68.1
 Dense retrieval (5 passages),63.2,86.2
 Dense retrieval (10 passages),67.9,87.4
 Direct triples,60.7,87.1
-Facts only,61.4,87.0
-Question index,64.3,89.7
-Question index with history,65.4,89.6
+QBranch with fact index only,61.4,87.0
+QBranch with question index,64.3,89.7
+QBranch with question index and history,65.4,89.6
 Benchmark support passages,82.5,91.9

@@ -1,8 +1,8 @@
-# Experimental guide
+# QBranch experimental guide
 
 [Project home](README.md) · [Open the interactive figures](https://kauroy1994.github.io/question-guided-world-models/#results)
 
-The manuscript distinguishes an **open question** about missing information from an **answered question** that provides a search key for a fact already present. A model can generate both types while reading the same passage.
+QBranch is the framework for constructing and querying a symbolic world model. The state maintained by QBranch consists of a knowledge graph, a log of open questions and an index linking answered questions to supporting facts. The manuscript distinguishes an **open question** about missing information from an **answered question** that provides a search key for a fact already present. A model can generate both types while reading the same passage.
 
 ## 1. Prediction of later evidence
 
@@ -29,7 +29,7 @@ Holding the graph fixed limits the influence of extraction on the evaluation. Th
 
 ## 3. Retrieval through answered questions
 
-The search uses a fixed graph and can follow shared entities across views. Adding a second index over questions answered in each source passage gives the search another route to the same facts. The reader answers 1,000 independent questions per benchmark. The comparison uses the **Facts only** and **Question index** rows in [accuracy.csv](docs/data/accuracy.csv). The history condition changes the construction process as well.
+Indexed QBranch searches both facts and answered questions. Both retrieval configurations use the same graph and can follow shared entities across views. Adding a second index over questions answered in each source passage gives the search another route to the same facts. The reader answers 1,000 independent questions per benchmark. The comparison uses the **QBranch with fact index only** and **QBranch with question index** rows in [accuracy.csv](docs/data/accuracy.csv). The history condition changes the construction process as well.
 
 ## 4. Integration across relation views
 
@@ -58,7 +58,7 @@ The linked subsets contain 367 MuSiQue and 495 2Wiki questions. The plan uses ea
 
 ## 5. Selection using generated questions
 
-The indexed graph and direct triples supply two sources of generated questions. On MuSiQue the indexed system’s advantage is +9.8 points for its own 600 questions and −7.0 points on 200 questions from the triple graph. Independent benchmark questions give +3.6 points. On 2Wiki the corresponding figures are +6.5, +1.5 and +2.6 points.
+The indexed QBranch graph and directly extracted triples supply two sources of generated questions. On MuSiQue the advantage of indexed QBranch is +9.8 points for its own 600 questions and −7.0 points on 200 questions from the triple graph. Independent benchmark questions give +3.6 points. On 2Wiki the corresponding figures are +6.5, +1.5 and +2.6 points.
 
 For the ten-system ranking, Spearman correlations with independent questions are 0.14 on MuSiQue and 0.78 on 2Wiki. The study specifies at least 12 agreements in 16 decisions with no opposed choices. Nine decisions agree, six involve an unresolved comparison, and one favors opposite systems.
 

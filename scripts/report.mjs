@@ -7,14 +7,14 @@ function read(name) {
 const estimates = read('estimates');
 const accuracy = read('accuracy');
 const score = (row, key) => Number(accuracy.find(d => d.evidence === row)[key]);
-const indexed = key => score('Question index', key);
+const indexed = key => score('QBranch with question index', key);
 const delta = (a,b) => (a - b).toFixed(1);
 const effects = estimates.map(({rq, contrast, corpus, sample, estimate, low, high}) =>
   ({ rq, contrast, corpus, sample, points: estimate, interval: [Number(low), Number(high)],
     direction: +low > 0 ? 'above zero' : +high < 0 ? 'below zero' : 'includes zero' }));
 console.table(effects);
 for (const key of ['MuSiQue','2Wiki']) {
-  console.log(key, 'index gain (points)', delta(indexed(key), score('Facts only', key)));
+  console.log(key, 'index gain (points)', delta(indexed(key), score('QBranch with fact index only', key)));
   console.log(key, 'indexed minus direct triples (points)', delta(indexed(key), score('Direct triples', key)));
 }
 const generated = effects.filter(d => d.rq === '5');

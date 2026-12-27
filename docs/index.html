@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Questions Guide Evidence Acquisition and Integration in Symbolic World Models</title>
-<meta name="description" content="Explore how questions guide learning from documents, follow an evidence path across a knowledge graph, and compare results on news, MuSiQue and 2WikiMultiHopQA.">
-<meta property="og:title" content="How Questions Guide Evidence Acquisition and Integration in Symbolic World Models">
+<title>QBranch | How Questions Guide Evidence Acquisition and Integration in Symbolic World Models</title>
+<meta name="description" content="Explore QBranch, a framework for learning symbolic world models from documents, follow an evidence path across a knowledge graph, and compare results on news, MuSiQue and 2WikiMultiHopQA.">
+<meta property="og:title" content="QBranch | How Questions Guide Evidence Acquisition and Integration in Symbolic World Models">
 <meta property="og:image" content="https://kauroy1994.github.io/question-guided-world-models/world.png">
 <meta name="theme-color" content="#981638">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.mjs?v=2"></script>
+<script type="module" src="app.mjs?v=3"></script>
 </head>
 <body id="top">
 <a class="skip" href="#demo">Skip to demonstration</a>
@@ -26,7 +26,7 @@
 <h1>How Questions Guide <em>Evidence Acquisition and Integration</em> in Symbolic World Models</h1>
 <p class="authors">Aniruddha Chattopadhyay<sup>1</sup> <span>·</span> Ashraf Abdul-Muumin<sup>2</sup> <span>·</span> Kaushik Roy<sup>2</sup></p>
 <p class="aff"><sup>1</sup> PVX Partners &nbsp; <sup>2</sup> The University of Alabama</p>
-<p class="lead">A model’s predictions can shape the evidence it records. We study how questions guide the construction of a knowledge graph and how shared entities connect facts across documents.</p>
+<p class="lead">A model’s predictions can shape the evidence it records. <strong>QBranch</strong> is a framework for learning and using symbolic world models. Questions guide which facts a language model records in a knowledge graph. Shared entities connect those facts across documents.</p>
 <div class="actions"><a class="primary" href="#demo"><span aria-hidden="true">▶</span> Try the demo</a><a class="button" href="#results">Explore results <span aria-hidden="true">↓</span></a></div>
 </div>
 <img class="world" width="1254" height="1254" src="world.png" fetchpriority="high" alt="A miniature coastal town and university rise from an open book, connected by a bridge and a network of facts.">
@@ -47,7 +47,7 @@
 <div id="graph" aria-hidden="true"></div>
 <div class="answer" aria-live="polite" aria-atomic="true"><strong id="answer"></strong><span id="reason"></span></div>
 </div></div>
-<div class="note"><span>Illustrative example · The model records one fact per passage here. The search runs locally over these fictional facts.</span><button class="link" id="reset">Reset demo ↺</button></div>
+<div class="note"><span>Illustrative example of QBranch · The model records one fact per passage here. The search runs locally over these fictional facts.</span><button class="link" id="reset">Reset demo ↺</button></div>
 <noscript>This example joins North Harbor to Mira Vale, then to her birthplace, Linton. Enable JavaScript for interactive comparisons. The result files are available below.</noscript>
 </div></section>
 <section class="wrap" id="results">
@@ -72,11 +72,11 @@
 <h2>How the comparisons work</h2>
 <div class="methodGrid">
 <article><svg viewBox="0 0 300 110" aria-hidden="true"><g fill="#fff5e3" stroke="#e9b96c" stroke-width="2"><rect x="28" y="21" width="54" height="70" rx="6" transform="rotate(-12 55 56)"/><rect x="44" y="15" width="54" height="75" rx="6"/></g><path stroke="#9e1635" stroke-width="4" d="M54 32h32M54 44h25M54 56h30M54 68h14"/><path d="M105 53H248" class="flow"/><circle cx="154" cy="53" r="25" fill="#b02449"/><text x="154" y="63" text-anchor="middle" font-size="30" fill="white">?</text><path d="M215 34l28 37 28-44" stroke="#7ed7c8" stroke-width="3" fill="none"/><g fill="#7ed7c8"><circle cx="215" cy="34" r="9"/><circle cx="243" cy="71" r="10"/><circle cx="271" cy="27" r="8"/></g></svg>
-<h3>Predict later evidence</h3><p>The model asks about a missing fact. A matched alternative asks about another plausible relation for the same entity. Both questions receive credit if a later graph entry answers them.</p></article>
+<h3>Predict later evidence</h3><p>In QBranch, the language model asks about a missing fact. A matched alternative asks about another plausible relation for the same entity. Both questions receive credit if a later graph entry answers them.</p></article>
 <article><svg viewBox="0 0 300 110" aria-hidden="true"><path d="M44 55C123 55 94 22 162 22H260M44 55C123 55 94 86 162 86H260" class="flow"/><g fill="#fff1d9"><circle cx="44" cy="55" r="18"/><rect x="135" y="7" rx="6" width="48" height="30"/><rect x="135" y="71" rx="6" width="48" height="30"/></g><g stroke="#9e1635" stroke-width="3"><path d="M145 17h27M145 26h12M145 81h27M145 90h19"/></g><circle cx="260" cy="22" r="13" fill="#efad68"/><circle cx="260" cy="86" r="13" fill="#7ed7c8"/></svg>
 <h3>Hold the evidence fixed</h3><p>The model reads the same 609 news articles twice, with and without prior facts and questions. Scoring both readings against the graph built without that context separates changes in question quality from changes in extraction.</p></article>
 <article><svg viewBox="0 0 300 110" aria-hidden="true"><rect x="12" y="12" width="142" height="85" rx="40" fill="#8b2647"/><rect x="146" y="12" width="142" height="85" rx="40" fill="#146563"/><path d="M50 55L94 33 150 55 204 77 250 55" class="flow"/><g fill="#fff0d0"><circle cx="50" cy="55" r="12"/><circle cx="94" cy="33" r="8"/><circle cx="204" cy="77" r="8"/><circle cx="250" cy="55" r="12"/><circle cx="150" cy="55" r="19" stroke="#122237" stroke-width="5"/></g></svg>
-<h3>Join across views</h3><p>Clustering relation names divides the facts into 12 groups, or views. Starting from the same retrieved facts, the search follows shared entities within each group or across groups. A reader then answers the user’s question.</p></article></div>
+<h3>Join across views</h3><p>QBranch clusters relation names to divide the facts into 12 groups, or views. Starting from the same retrieved facts, the search follows shared entities within each group or across groups. A reader then answers the user’s question.</p></article></div>
 <a class="plain" href="https://github.com/kauroy1994/question-guided-world-models/blob/main/METHODS.md">Read the experimental guide ↗</a>
 </div></section>
 <section class="wrap" id="cite">

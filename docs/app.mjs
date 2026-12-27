@@ -38,13 +38,13 @@ const research = [
    'The model reads 609 news articles with and without access to earlier facts and open questions. We measure how that context changes the advantage over matched alternatives. The initial advantage is 2.9 percentage points.',
    'The advantage rises to 7.9 points when each reading is scored on its own graph. It is 1.7 points when both are scored on the graph built without prior context. This contrast suggests that context changes which facts enter the graph.'],
   ['Can questions improve access to facts already recorded?',
-   'Each extracted fact can be indexed by a question that its source passage answers. We enable this index while holding graph facts and cross-view joins fixed. Each benchmark contains 1,000 independent questions.',
+   'In indexed QBranch, the system searches both the facts and the questions that their source passages answer. We compare this configuration with QBranch using only the fact index. Both configurations use the same facts and cross-view joins. Each benchmark contains 1,000 independent questions.',
    'Accuracy rises from 61.4% to 64.3% on MuSiQue and from 87.0% to 89.7% on 2WikiMultiHopQA. The same facts become easier to retrieve through the questions they answer.'],
   ['When does joining relation views improve answering?',
-   'A view contains facts from one of 12 groups of relations. A merged search can follow a shared entity across groups. Separate searches stay within a group. The no-join condition keeps only the initial matches.',''],
+   'In QBranch, a view contains facts from one of 12 groups of relations. A merged search can follow a shared entity across groups. Separate searches stay within a group. The no-join condition keeps only the initial matches.',''],
   ['Does the source of evaluation questions affect system rankings?',
-   'We compare the indexed graph with directly extracted triples on MuSiQue. The same two systems answer 600 questions generated from the indexed graph and 200 generated from the triples. A positive difference favors the indexed graph.',
-   'Changing the source reverses the ranking on MuSiQue. Independent questions favor the indexed graph by 3.6 points. Across ten systems, generated and independent questions lead to the same decision in 2 of 8 comparisons on MuSiQue and 7 of 8 on 2WikiMultiHopQA.']
+   'We compare indexed QBranch with a system that retrieves directly extracted triples on MuSiQue. The same two systems answer 600 questions generated from the QBranch graph and 200 generated from the triples. A positive difference favors indexed QBranch.',
+   'Changing the source reverses the ranking on MuSiQue. Independent questions favor indexed QBranch by 3.6 points. Across ten systems, generated and independent questions lead to the same decision in 2 of 8 comparisons on MuSiQue and 7 of 8 on 2WikiMultiHopQA.']
 ];
 const explanations = [
   'Among questions with connected evidence, merging improves accuracy on both benchmarks. The graph links all supporting passages for 367 MuSiQue and 495 2WikiMultiHopQA questions.',
@@ -103,7 +103,7 @@ function show(rq) {
   chart(rq);
 }
 async function csv(path) {
-  const response = await fetch('data/'+path+'.csv');
+  const response = await fetch('data/'+path+'.csv?v=3');
   if (!response.ok) throw new Error(path);
   return records(await response.text());
 }
@@ -111,7 +111,7 @@ async function load() {
   const [data, accuracy] = await Promise.all([csv('estimates'),csv('accuracy')]);
   estimates = data;
   $('table').innerHTML = '<table><thead><tr><th scope="col">Evidence</th><th scope="col">MuSiQue</th><th scope="col">2Wiki</th></tr></thead><tbody>'+
-    accuracy.map(d=>`<tr class="${d.evidence==='Question index'?'focus':''}"><th scope="row">${d.evidence}</th><td>${d.MuSiQue}%</td><td>${d['2Wiki']}%</td></tr>`).join('')+'</tbody></table>';
+    accuracy.map(d=>`<tr class="${d.evidence==='QBranch with question index'?'focus':''}"><th scope="row">${d.evidence}</th><td>${d.MuSiQue}%</td><td>${d['2Wiki']}%</td></tr>`).join('')+'</tbody></table>';
   all('[data-rq]').forEach(b => b.onclick = () => show(+b.dataset.rq));
   show(4);
 }
