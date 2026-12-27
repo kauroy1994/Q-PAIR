@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "QBranch for multi-hop question answering: prediction, evidence acquisition and integration across relation views",
+  "description": "Q-PAIR for multi-hop question answering: prediction, evidence acquisition and integration across relation views",
   "engines": { "node": ">=18" },
   "scripts": {
     "test": "node --test",

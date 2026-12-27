@@ -45,7 +45,7 @@ test('Index gains match differences between fixed-graph accuracy rows', () => {
   assert.equal(acc.length,8);
   for (const d of rows.filter(r=>r.rq==='3')) {
     const score = label => Number(acc.find(r=>r.evidence===label)[d.corpus]);
-    assert.equal(+(score('QBranch with question index')-score('QBranch with fact index only')).toFixed(1), +d.estimate);
+    assert.equal(+(score('Q-PAIR with question index')-score('Q-PAIR with fact index only')).toFixed(1), +d.estimate);
   }
 });
 test('Changing the source of generated questions reverses the MuSiQue ranking', () => {

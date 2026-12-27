@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://kauroy1994.github.io/question-guided-world-models/"><img src="docs/world.png" width="310" alt="An open book connects a university and a coastal town"></a>
-  <h1>How Questions Guide Evidence Acquisition and Integration in Symbolic World Models</h1>
+  <h1>Q-PAIR: <ins>Q</ins>uestions as <ins>P</ins>redictions for <ins>A</ins>cquiring and <ins>I</ins>ntegrating <ins>R</ins>elational Evidence in Symbolic World Models</h1>
   <strong>Aniruddha Chattopadhyay · Ashraf Abdul-Muumin · Kaushik Roy</strong><br>
   PVX Partners &nbsp; · &nbsp; The University of Alabama<br><br>
   <a href="https://kauroy1994.github.io/question-guided-world-models/"><strong>Project website</strong></a> &nbsp; · &nbsp;
@@ -10,11 +10,11 @@
   <a href="docs/citation.bib">BibTeX</a>
 </div>
 
-## Multi-hop question answering with QBranch
+## Multi-hop question answering with Q-PAIR
 
 **Where was the author of *North Harbor* born?** A book review identifies Mira Vale as the author. Her biography names her birthplace, Linton, and the city where she studied, Eastport. The user names only the novel. To answer, the agent must record the right fact and connect it to the book through Vale.
 
-QBranch builds a symbolic world model as a language model reads successive documents. The [interactive example](https://kauroy1994.github.io/question-guided-world-models/#demo) illustrates three steps.
+Q-PAIR builds a symbolic world model as a language model reads successive documents. The [interactive example](https://kauroy1994.github.io/question-guided-world-models/#demo) illustrates three steps.
 
 | Step | What the model does | What the example tests |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ QBranch builds a symbolic world model as a language model reads successive docum
 | **Evidence acquisition** | Can use the open question when processing the biography. | Does the graph contain Vale’s birthplace or only her place of study? |
 | **Integration across views** | Retrieves the authorship fact and follows the shared author into the birthplace view. | Can the reader connect *North Harbor* to Linton when the user omits Vale’s name? |
 
-The review already answers “Who wrote *North Harbor*?” QBranch indexes the authorship fact by this **answered question**. An **open question** can guide later extraction. The **user’s question** requires combining the two facts.
+The review already answers “Who wrote *North Harbor*?” Q-PAIR indexes the authorship fact by this **answered question**. An **open question** can guide later extraction. The **user’s question** requires combining the two facts.
 
 **Try it.** Select *Search separately* with only the book as an initial match. Linton is recorded but unreachable from the authorship view. Include both initial matches and the answer becomes accessible even under separate search. Hide the earlier question to see why a join cannot recover a fact missing from the graph. These are fixed, fictional extractions for illustration.
 
@@ -38,7 +38,7 @@ This repository contains the interactive research companion, a deterministic ill
 | --- | --- | --- |
 | Prediction | Issued questions versus matched alternatives | Mean advantage of 0.9 percentage points across three collections |
 | Acquisition | Read the same 609 articles with and without earlier facts and open questions | The gap rises from 2.9 to 7.9 points on the respective graphs. On the graph built without prior context it changes from 2.9 to 1.7 points. |
-| Indexing | Indexed QBranch versus QBranch with only the fact index | +2.9 points on MuSiQue and +2.7 on 2WikiMultiHopQA |
+| Indexing | Indexed Q-PAIR versus Q-PAIR with only the fact index | +2.9 points on MuSiQue and +2.7 on 2WikiMultiHopQA |
 | Integration | Join across relation views versus search within each view | +4.6 and +3.6 points on questions with connected evidence |
 | Evaluation | Vary the graph used to generate questions | A 16.8-point shift in the MuSiQue comparison reverses the ranking |
 
@@ -89,8 +89,8 @@ node scripts/browser-check.mjs chromium
 ## Citation
 
 ```bibtex
-@misc{chattopadhyay_question_guided,
-  title = {How Questions Guide Evidence Acquisition and Integration in Symbolic World Models},
+@misc{chattopadhyay_qpair,
+  title = {{Q-PAIR}: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models},
   author = {Chattopadhyay, Aniruddha and Abdul-Muumin, Ashraf and Roy, Kaushik},
   year = {2026},
   note = {Research manuscript},

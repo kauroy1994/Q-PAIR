@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QBranch | How Questions Guide Evidence Acquisition and Integration in Symbolic World Models</title>
-<meta name="description" content="Explore multi-hop question answering with QBranch. See how a model’s predictions guide evidence acquisition and how shared entities connect facts across relation views.">
-<meta property="og:title" content="QBranch | How Questions Guide Evidence Acquisition and Integration in Symbolic World Models">
+<title>Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models</title>
+<meta name="description" content="Explore multi-hop question answering with Q-PAIR. See how a model’s predictions guide evidence acquisition and how shared entities connect facts across relation views.">
+<meta property="og:title" content="Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models">
 <meta property="og:image" content="https://kauroy1994.github.io/question-guided-world-models/world.png">
 <meta name="theme-color" content="#981638">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=4">
-<script type="module" src="app.mjs?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script type="module" src="app.mjs?v=5"></script>
 </head>
 <body id="top">
 <a class="skip" href="#demo">Skip to demonstration</a>
 <header><nav class="wrap" aria-label="Project">
-<a class="brand" href="#top"><img src="mark.svg" width="37" height="37" alt="">QBranch</a>
+<a class="brand" href="#top"><img src="mark.svg" width="37" height="37" alt="">Q-PAIR</a>
 <div class="links"><a href="#demo">Demo</a><a href="#results">Results</a><a href="#methods">Methods</a><a href="#cite">Cite</a></div>
 <a class="git" href="https://github.com/kauroy1994/question-guided-world-models"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.2c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
 </nav></header>
@@ -23,10 +23,10 @@
 <section class="hero wrap">
 <div>
 <div class="eyebrow">MIND Lab &nbsp; / &nbsp; The University of Alabama</div>
-<h1>How Questions Guide <em>Evidence Acquisition and Integration</em> in Symbolic World Models</h1>
+<h1><em>Q-PAIR:</em> <u>Q</u>uestions as <u>P</u>redictions for <em><u>A</u>cquiring and <u>I</u>ntegrating <u>R</u>elational Evidence</em> in Symbolic World Models</h1>
 <p class="authors">Aniruddha Chattopadhyay<sup>1</sup> <span>·</span> Ashraf Abdul-Muumin<sup>2</sup> <span>·</span> Kaushik Roy<sup>2</sup></p>
 <p class="aff"><sup>1</sup> PVX Partners &nbsp; <sup>2</sup> The University of Alabama</p>
-<p class="lead">In <strong>multi-hop question answering</strong>, a user’s question can require facts from several passages. As QBranch reads, the model’s own questions predict what it may learn next and guide which facts it records. Shared entities connect those facts when the user asks a new question.</p>
+<p class="lead">In <strong>multi-hop question answering</strong>, a user’s question can require facts from several passages. As Q-PAIR reads, the model’s own questions predict what it may learn next and guide which facts it records. Shared entities connect those facts when the user asks a new question.</p>
 <div class="actions"><a class="primary" href="#demo"><span aria-hidden="true">▶</span> Try the demo</a><a class="button" href="#results">Explore results <span aria-hidden="true">↓</span></a></div>
 </div>
 <img class="world" width="1254" height="1254" src="world.png" fetchpriority="high" alt="A miniature coastal town and university rise from an open book, connected by a bridge and a network of facts.">
@@ -38,7 +38,7 @@
 <div class="lab">
 <div class="controls">
 <div><h3><span class="step">1</span> Prediction</h3>
-<p>The review answers <em>“Who wrote North Harbor?”</em> QBranch indexes the authorship fact under that question.</p>
+<p>The review answers <em>“Who wrote North Harbor?”</em> Q-PAIR indexes the authorship fact under that question.</p>
 <p>The model also asks <strong>“Where was Mira Vale born?”</strong> It predicts that a later passage will name a city and leaves the answer open.</p></div>
 <div><h3><span class="step">2</span> Evidence acquisition</h3><p>Show or hide the open question while the model reads the same biography. The highlight shows which fact it records in this example.</p>
 <div class="switch" role="group" aria-label="Earlier question"><button data-guide="on" aria-pressed="true">Show question</button><button data-guide="off" aria-pressed="false">Hide question</button></div></div>
@@ -79,7 +79,7 @@
 </section>
 <section id="methods" class="dark"><div class="wrap">
 <div class="eyebrow">03 &nbsp; / &nbsp; Experimental design</div>
-<h2>How QBranch uses questions</h2>
+<h2>How Q-PAIR uses questions</h2>
 <div class="methodGrid">
 <article><svg viewBox="0 0 300 110" aria-hidden="true"><g fill="#fff5e3" stroke="#e9b96c" stroke-width="2"><rect x="28" y="21" width="54" height="70" rx="6" transform="rotate(-12 55 56)"/><rect x="44" y="15" width="54" height="75" rx="6"/></g><path stroke="#9e1635" stroke-width="4" d="M54 32h32M54 44h25M54 56h30M54 68h14"/><path d="M105 53H248" class="flow"/><circle cx="154" cy="53" r="25" fill="#b02449"/><text x="154" y="63" text-anchor="middle" font-size="30" fill="white">?</text><path d="M215 34l28 37 28-44" stroke="#7ed7c8" stroke-width="3" fill="none"/><g fill="#7ed7c8"><circle cx="215" cy="34" r="9"/><circle cx="243" cy="71" r="10"/><circle cx="271" cy="27" r="8"/></g></svg>
 <h3>Predict later evidence</h3><p>An open question specifies what a later passage might reveal. To check the prediction, we compare how often later facts answer the model’s question and a plausible alternative about the same entity, such as where Vale studied.</p></article>
@@ -93,8 +93,8 @@
 <div class="eyebrow">04 &nbsp; / &nbsp; Research materials</div>
 <h2>Cite the manuscript</h2>
 <p>The citation identifies the working manuscript. The repository provides the example, analysis scripts, aggregate results and tests.</p>
-<pre id="bib">@misc{chattopadhyay_question_guided,
-  title = {How Questions Guide Evidence Acquisition and Integration in Symbolic World Models},
+<pre id="bib">@misc{chattopadhyay_qpair,
+  title = {{Q-PAIR}: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models},
   author = {Chattopadhyay, Aniruddha and Abdul-Muumin, Ashraf and Roy, Kaushik},
   year = {2026},
   note = {Research manuscript},
@@ -103,5 +103,5 @@
 <div class="actions"><button class="primary" id="copy">Copy BibTeX</button><a href="citation.bib" download>Download .bib ↓</a><a class="git" href="https://github.com/kauroy1994/question-guided-world-models"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.2c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg> GitHub ↗</a></div>
 </section>
 </main>
-<footer><div class="wrap"><span>QBranch &nbsp; · &nbsp; MIND Lab &nbsp; · &nbsp; The University of Alabama</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>Q-PAIR &nbsp; · &nbsp; MIND Lab &nbsp; · &nbsp; The University of Alabama</span><a href="#top">Back to top ↑</a></div></footer>
 </body></html>

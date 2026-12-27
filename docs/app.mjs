@@ -47,13 +47,13 @@ const research = [
    'The model reads 609 news articles twice in publication order. The reference reading omits earlier facts and open questions. The other reading includes both. For each, we subtract the share of matched alternatives answered by later entries from the share of open questions answered. The gaps below are in percentage points.',
    'The gain of 5.0 points disappears when both sets of questions face the same evidence. The estimate of −1.2 points has a 95% interval spanning zero. Prior context appears to guide what the model records, with no clear improvement in prediction.'],
   ['Do answered questions help retrieve facts for a user?',
-   'Each passage also supplies questions the model can already answer. Indexed QBranch matches the user’s query against those questions as well as the facts they point to. We compare this configuration with QBranch using only the fact index. Both configurations use the same facts and cross-view joins. Each benchmark contains 1,000 independent questions.',
+   'Each passage also supplies questions the model can already answer. Indexed Q-PAIR matches the user’s query against those questions as well as the facts they point to. We compare this configuration with Q-PAIR using only the fact index. Both configurations use the same facts and cross-view joins. Each benchmark contains 1,000 independent questions.',
    'Accuracy rises from 61.4% to 64.3% on MuSiQue and from 87.0% to 89.7% on 2WikiMultiHopQA. The same facts become easier to retrieve through the questions they answer.'],
   ['When does a cross-view join improve multi-hop QA?',
    'We group facts into 12 views by the semantic similarity of their relation names. All methods start with the same matches, which can span several views. Separate searches follow shared entities within each match’s view. Merged search also crosses views. No join keeps only the initial matches.',''],
   ['Does the source of evaluation questions affect system rankings?',
-   'After graph construction, we generate multi-hop questions from pairs of facts sharing an entity. We compare indexed QBranch with a system that retrieves directly extracted triples on MuSiQue. The same two systems answer 600 questions generated from the QBranch graph and 200 generated from the triples. A positive difference favors indexed QBranch.',
-   'Changing the source reverses the ranking on MuSiQue. Independent questions favor indexed QBranch by 3.6 points. Across ten systems, generated and independent questions lead to the same decision in 2 of 8 comparisons on MuSiQue and 7 of 8 on 2WikiMultiHopQA.']
+   'After graph construction, we generate multi-hop questions from pairs of facts sharing an entity. We compare indexed Q-PAIR with a system that retrieves directly extracted triples on MuSiQue. The same two systems answer 600 questions generated from the Q-PAIR graph and 200 generated from the triples. A positive difference favors indexed Q-PAIR.',
+   'Changing the source reverses the ranking on MuSiQue. Independent questions favor indexed Q-PAIR by 3.6 points. Across ten systems, generated and independent questions lead to the same decision in 2 of 8 comparisons on MuSiQue and 7 of 8 on 2WikiMultiHopQA.']
 ];
 const explanations = [
   'Shared entities connect all supporting passages for 367 of 1,000 MuSiQue questions and 495 of 1,000 2WikiMultiHopQA questions. Joins improve accuracy in both subsets. Select All questions to see how the estimates change across the full benchmarks.',
@@ -118,7 +118,7 @@ function show(rq) {
   chart(rq);
 }
 async function csv(path) {
-  const response = await fetch('data/'+path+'.csv?v=3');
+  const response = await fetch('data/'+path+'.csv?v=5');
   if (!response.ok) throw new Error(path);
   return records(await response.text());
 }
@@ -126,7 +126,7 @@ async function load() {
   const [data, accuracy] = await Promise.all([csv('estimates'),csv('accuracy')]);
   estimates = data;
   $('table').innerHTML = '<table><thead><tr><th scope="col">Evidence</th><th scope="col">MuSiQue</th><th scope="col">2Wiki</th></tr></thead><tbody>'+
-    accuracy.map(d=>`<tr class="${d.evidence==='QBranch with question index'?'focus':''}"><th scope="row">${d.evidence}</th><td>${d.MuSiQue}%</td><td>${d['2Wiki']}%</td></tr>`).join('')+'</tbody></table>';
+    accuracy.map(d=>`<tr class="${d.evidence==='Q-PAIR with question index'?'focus':''}"><th scope="row">${d.evidence}</th><td>${d.MuSiQue}%</td><td>${d['2Wiki']}%</td></tr>`).join('')+'</tbody></table>';
   all('[data-rq]').forEach(b => b.onclick = () => show(+b.dataset.rq));
   show(1);
 }

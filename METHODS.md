@@ -1,10 +1,10 @@
-# QBranch experimental guide
+# Q-PAIR experimental guide
 
 [Project home](README.md) · [Open the interactive figures](https://kauroy1994.github.io/question-guided-world-models/#results)
 
 ## From the model’s questions to the user’s question
 
-In multi-hop question answering, the user may name a book while the passage containing the answer names only its author. QBranch builds a knowledge graph from successive passages, keeps a log of open questions and indexes the questions each passage answers. The same author can connect facts from different passages.
+In multi-hop question answering, the user may name a book while the passage containing the answer names only its author. Q-PAIR builds a knowledge graph from successive passages, keeps a log of open questions and indexes the questions each passage answers. The same author can connect facts from different passages.
 
 | Question | When it arises | How it is used |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ In separate news runs, supplying only earlier questions changes the gap on the m
 
 ## 3. Retrieval through answered questions
 
-The facts anticipated by earlier open questions overlap with at least one supporting fact for 9.7% of MuSiQue and 8.7% of 2WikiMultiHopQA questions. To test access to recorded facts, indexed QBranch retrieves up to 15 direct fact matches and the facts supporting up to 15 matching answered questions. Both retrieval configurations use the same graph and can follow shared entities across views. Adding a second index over questions answered in each source passage gives the search another route to the same facts. The reader answers 1,000 independent questions per benchmark. The comparison uses the **QBranch with fact index only** and **QBranch with question index** rows in [accuracy.csv](docs/data/accuracy.csv). The history condition changes the construction process as well.
+The facts anticipated by earlier open questions overlap with at least one supporting fact for 9.7% of MuSiQue and 8.7% of 2WikiMultiHopQA questions. To test access to recorded facts, indexed Q-PAIR retrieves up to 15 direct fact matches and the facts supporting up to 15 matching answered questions. Both retrieval configurations use the same graph and can follow shared entities across views. Adding a second index over questions answered in each source passage gives the search another route to the same facts. The reader answers 1,000 independent questions per benchmark. The comparison uses the **Q-PAIR with fact index only** and **Q-PAIR with question index** rows in [accuracy.csv](docs/data/accuracy.csv). The history condition changes the construction process as well.
 
 ## 4. Integration across relation views
 
@@ -70,7 +70,7 @@ The linked subsets contain 367 MuSiQue and 495 2Wiki questions. The plan uses ea
 
 ## 5. Selection using generated questions
 
-After ingestion, a question writer combines two facts from distinct passages, naming the starting entity while omitting the shared entity and the answer. The indexed QBranch graph and directly extracted triples supply two sources of these generated questions. On MuSiQue the advantage of indexed QBranch is +9.8 points for its own 600 questions and −7.0 points on 200 questions from the triple graph. Independent benchmark questions give +3.6 points. On 2Wiki the corresponding figures are +6.5, +1.5 and +2.6 points.
+After ingestion, a question writer combines two facts from distinct passages, naming the starting entity while omitting the shared entity and the answer. The indexed Q-PAIR graph and directly extracted triples supply two sources of these generated questions. On MuSiQue the advantage of indexed Q-PAIR is +9.8 points for its own 600 questions and −7.0 points on 200 questions from the triple graph. Independent benchmark questions give +3.6 points. On 2Wiki the corresponding figures are +6.5, +1.5 and +2.6 points.
 
 For the ten-system ranking, Spearman correlations with independent questions are 0.14 on MuSiQue and 0.78 on 2Wiki. The study specifies at least 12 agreements in 16 decisions with no opposed choices. Nine decisions agree, six involve an unresolved comparison, and one favors opposite systems.
 
