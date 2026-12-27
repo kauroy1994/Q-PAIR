@@ -44,7 +44,7 @@ Visit [localhost](http://127.0.0.1:8080/) in a browser. The site loads its CSVs 
 
 ### Browser checks
 
-The [compatibility workflow](https://github.com/kauroy1994/question-guided-world-models/actions/workflows/check.yml) runs the local site in Chromium, Firefox and WebKit at widths of 320, 390, 768, 1024 and 1440 pixels. It checks the illustration, graph states, reported effects, question-set filters, table and page width. The browser suite is separate from the dependency-free unit tests.
+The [compatibility workflow](https://github.com/kauroy1994/question-guided-world-models/actions/workflows/check.yml) runs the local site in Chromium, Firefox and WebKit at widths of 320, 390, 768, 1024 and 1440 pixels. It checks the illustration, graph states, reported effects, question-set filters, table and page width. On phone and desktop layouts it compares all three downloads byte for byte with the source files. The browser suite is separate from the dependency-free unit tests.
 
 To run one browser locally with Node.js 22 on a supported host, use the following commands. Substitute `firefox` or `webkit` for `chromium` to change engines.
 

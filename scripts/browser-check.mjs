@@ -1,5 +1,6 @@
 // Run against a local copy only. See the CI workflow for browser setup.
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { chromium, firefox, webkit } from 'playwright';
@@ -55,6 +56,17 @@ try {
     await click('summary');
     assert.equal(await page.locator('tbody tr').count(),8);
     await fit();
+    if (width === 390 || width === 1440) {
+      const links = page.locator('a[download]');
+      assert.equal(await links.count(),3);
+      for (const link of await links.all()) {
+        const path = await link.getAttribute('href');
+        const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+        assert.equal(await download.failure(),null);
+        assert.deepEqual(await readFile(await download.path()),await readFile('docs/'+path));
+        console.log(engine, width, 'verified download',path);
+      }
+    }
     assert.deepEqual(errors,[]);
     await page.close();
     console.log(engine, width, 'passed');
