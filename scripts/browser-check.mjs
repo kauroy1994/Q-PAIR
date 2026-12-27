@@ -1,0 +1,65 @@
+// Run against a local copy only. See the CI workflow for browser setup.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { chromium, firefox, webkit } from 'playwright';
+
+const engine = process.argv[2] || 'chromium';
+const browser = await ({chromium, firefox, webkit})[engine].launch();
+const server = spawn(process.execPath,['scripts/serve.mjs'],{stdio:['ignore','pipe','inherit']});
+try {
+  await once(server.stdout,'data');
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    const page = await browser.newPage({ viewport:{width, height:850}, reducedMotion:'reduce' });
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on('pageerror', e=>errors.push(e.message));
+    page.on('response', r=>{ if (r.status()>=400) errors.push(r.url()); });
+    await page.goto('http://127.0.0.1:8080/');
+    await page.locator('#compare').waitFor();
+    assert.ok(await page.locator('.world').evaluate(img=>img.naturalWidth>0));
+    const click = selector => page.locator(selector).click();
+    const answer = () => page.locator('#answer').innerText();
+    const effect = () => page.locator('#output').innerText();
+    const fit = async () => assert.ok(await page.evaluate(() =>
+      document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1
+    ), engine+' horizontal overflow at '+width);
+
+    await click('.hero .primary');
+    assert.match(await answer(),/Linton/);
+    await click('[data-join=separate]');
+    assert.match(await answer(),/unresolved/);
+    await click('[data-guide=off]');
+    await click('[data-join=merged]');
+    assert.match(await answer(),/unresolved/);
+    await click('#reset');
+    assert.match(await answer(),/Linton/);
+
+    await click('nav a[href="#results"]');
+    for (const [id, expected] of [[1,'+1.4'],[2,'−1.2'],[3,'+2.9'],[5,'−7.0'],[4,'+4.6']]) {
+      await click('[data-rq="'+id+'"]');
+      assert.ok((await effect()).includes(expected));
+      await fit();
+    }
+    await page.selectOption('#subset','1');
+    assert.match(await effect(),/\+2\.6/);
+    await page.selectOption('#compare','2');
+    assert.match(await effect(),/\+4\.3/);
+    await page.selectOption('#subset','0');
+    assert.match(await effect(),/\+7\.5/);
+    await page.selectOption('#compare','4');
+    assert.ok(await page.locator('#subset').isDisabled());
+    assert.match(await effect(),/−0\.8/);
+    await page.selectOption('#compare','5');
+    assert.match(await effect(),/−0\.7/);
+    await click('summary');
+    assert.equal(await page.locator('tbody tr').count(),8);
+    await fit();
+    assert.deepEqual(errors,[]);
+    await page.close();
+    console.log(engine, width, 'passed');
+  }
+} finally {
+  server.kill();
+  await browser.close();
+}
